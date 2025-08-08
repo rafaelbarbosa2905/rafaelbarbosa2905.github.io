@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliques de Coração</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5dc; /* Cor de fundo bege */
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            position: relative;
+            text-align: center;
+        }
+
+        .message {
+            font-size: 10vw; /* Aumenta o tamanho proporcional à largura da tela */
+            color: red; /* Cor vermelha */
+            font-weight: bold;
+            position: absolute;
+            z-index: 1; /* Fica acima dos emojis */
+            pointer-events: none; /* Impede que o texto interfira nos cliques */
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 5vw; /* O tamanho do emoji também depende da largura da tela */
+            animation: animate-heart 1.5s ease-out forwards;
+        }
+
+        @keyframes animate-heart {
+            0% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) translateY(-100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Incorporando o YouTube -->
+    <iframe 
+        width="0" 
+        height="0" 
+        src="https://www.youtube.com/embed/qBBwXuEV4jA?autoplay=1&loop=1&playlist=qBBwXuEV4jA" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+
+    <div class="message">Eu te amo</div>
+
+    <script>
+        document.body.addEventListener("click", function(event) {
+            for (let i = 0; i < 5; i++) {  // Gera 5 corações por clique
+                let emoji = document.createElement("div");
+                emoji.textContent = "❤️"; // Emoji de coração
+                emoji.classList.add("emoji");
+
+                // Posição aleatória de onde os corações irão aparecer
+                let x = event.clientX + Math.random() * 100 - 50; 
+                let y = event.clientY + Math.random() * 100 - 50;
+
+                emoji.style.left = `${x}px`;
+                emoji.style.top = `${y}px`;
+
+                document.body.appendChild(emoji);
+
+                // Remove o emoji após a animação
+                setTimeout(() => {
+                    emoji.remove();
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>
